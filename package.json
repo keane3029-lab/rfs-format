@@ -1,0 +1,19 @@
+{
+  "name": "rfs-format",
+  "version": "0.1.0",
+  "description": "RetroFolio Shaders (.rfs): format spec, parser, and CLI",
+  "main": "src/parse.js",
+  "bin": {
+    "rfs": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/parse.test.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
