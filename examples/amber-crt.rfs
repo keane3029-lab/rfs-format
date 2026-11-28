@@ -18,12 +18,6 @@ blend = overlay
 
 [fragment]
 precision mediump float;
-uniform vec3 u_tint;
-uniform float u_scanline;
-uniform float u_vignette;
-uniform float u_flicker;
-uniform float u_time;
-uniform vec2 u_resolution;
 
 void main() {
   vec2 uv = gl_FragCoord.xy / u_resolution;

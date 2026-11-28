@@ -51,3 +51,8 @@ test('rejects reserved uniform names', () => {
   const bad = example.replace('flicker = 0.03', 'time = 0.03');
   assert.strictEqual(parse(bad).ok, false);
 });
+
+test('rejects uniform declarations in the fragment', () => {
+  const bad = example.replace('void main()', 'uniform float u_extra;\nvoid main()');
+  assert.strictEqual(parse(bad).ok, false);
+});

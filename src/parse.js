@@ -13,6 +13,7 @@ const NAME_RE = /^[a-z0-9-]{1,40}$/;
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 const NUMBER_RE = /^-?\d+(\.\d+)?$/;
 const WINDOW_RE = /^window:[a-z0-9-]+$/;
+const DECL_RE = /\buniform\s+/;
 const MAIN_RE = /void\s+main\s*\(\s*\)/;
 const TEXTURE_RE = /\btexture(2D|Cube)?\s*\(/;
 const LOOP_RE = /for\s*\([^;]*;\s*[^;]*<\s*(\d+)/g;
@@ -141,6 +142,7 @@ function parse(source) {
     } else {
       if (MAIN_RE.test(doc.fragment) === false) errors.push('[fragment] must define void main()');
       if (TEXTURE_RE.test(doc.fragment)) errors.push('[fragment] texture sampling is not allowed');
+      if (DECL_RE.test(doc.fragment)) errors.push('[fragment] declare uniforms in [uniforms], not in the fragment');
       let loop = LOOP_RE.exec(doc.fragment);
       while (loop !== null) {
         if (Number(loop[1]) > 64) errors.push('[fragment] loops over 64 iterations are not allowed');

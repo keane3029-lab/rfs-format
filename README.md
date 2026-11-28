@@ -33,7 +33,7 @@ One `key = value` per line. Types:
 - `color`  e.g. `#ffb000`
 - `bool`   `0` or `1`
 
-Every key becomes a GLSL uniform with prefix `u_` (`scanline` becomes `u_scanline`, `tint` becomes `u_tint`). The studio builds sliders and pickers from these lines.
+The runtime declares every key as a GLSL uniform with prefix `u_`, so do not redeclare them in the fragment (`scanline` becomes `u_scanline`, `tint` becomes `u_tint`). The studio builds sliders and pickers from these lines.
 
 ### [target]
 
