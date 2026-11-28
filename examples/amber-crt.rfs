@@ -1,0 +1,37 @@
+rfs 1
+
+# amber phosphor crt, scanlines, flicker and vignette
+[meta]
+name = amber-crt
+author = keane
+description = amber phosphor crt with scanlines, flicker and vignette
+
+[uniforms]
+tint = #ffb000
+scanline = 0.18
+vignette = 0.45
+flicker = 0.03
+
+[target]
+scope = page
+blend = overlay
+
+[fragment]
+precision mediump float;
+uniform vec3 u_tint;
+uniform float u_scanline;
+uniform float u_vignette;
+uniform float u_flicker;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_resolution;
+  float lines = 0.5 + 0.5 * sin(gl_FragCoord.y * 3.14159);
+  float scan = mix(1.0, lines, u_scanline);
+  float flick = 1.0 - u_flicker * (0.5 + 0.5 * sin(u_time * 60.0));
+  float d = distance(uv, vec2(0.5));
+  float vig = 1.0 - u_vignette * d * d * 2.0;
+  vec3 col = u_tint * scan * flick * vig;
+  gl_FragColor = vec4(col, 0.35);
+}
