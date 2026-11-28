@@ -2,6 +2,7 @@
   "name": "rfs-format",
   "version": "0.1.0",
   "description": "RetroFolio Shaders (.rfs): format spec, parser, and CLI",
+  "license": "MIT",
   "main": "src/parse.js",
   "bin": {
     "rfs": "src/cli.js"
